@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rhian 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Comic Sans MS", Arial;
+  background: radial-gradient(circle at top left, #ffd1e8, #ffb6c1, #ff69b4, #e0aaff);
+  background-size: 400% 400%;
+  animation: bgMove 12s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+.container {
+  position: relative;
+  background: #fff0f6;
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  z-index: 2;
+  max-width: 90%;
+}
+
+/* Glowing Name */
+.glow-name {
+  font-size: 48px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow:
+    0 0 5px #ff8ecf,
+    0 0 10px #ff8ecf,
+    0 0 20px #ff69b4,
+    0 0 40px #ffb6c1,
+    0 0 80px #e0aaff;
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  from {
+    text-shadow:
+      0 0 5px #ff8ecf,
+      0 0 10px #ff8ecf,
+      0 0 20px #ff69b4,
+      0 0 40px #ffb6c1;
+  }
+  to {
+    text-shadow:
+      0 0 10px #fff,
+      0 0 20px #ff69b4,
+      0 0 30px #ffb6c1,
+      0 0 60px #e0aaff,
+      0 0 100px #ff69b4;
+  }
+}
+
+h2 { color: #7a2cff; }
+
+button {
+  padding: 15px 35px;
+  font-size: 20px;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yesBtn {
+  background: #ff69b4;
+  color: white;
+  margin-right: 20px;
+  box-shadow: 0 0 15px rgba(255,105,180,0.6);
+}
+
+#yesBtn:hover {
+  transform: scale(1.1) rotate(-2deg);
+  box-shadow: 0 0 30px rgba(255,105,180,0.9);
+}
+
+#noBtn {
+  background: #ccc;
+  position: absolute;
+}
+
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: float 6s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from { transform: translateY(110vh); opacity: 0; }
+  to { transform: translateY(-10vh); opacity: 1; }
+}
+
+.final {
+  animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.photo-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+  position: relative;
+}
+
+.photo {
+  width: 200px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+.kuromi {
+  position: absolute;
+  width: 140px;
+  right: -60px;
+  bottom: -30px;
+}
+
+.typewriter {
+  margin-top: 30px;
+  max-width: 520px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 20px;
+  font-size: 20px;
+  color: #ff69b4;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  line-height: 1.5;
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  animation: confettiFall 2s linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ✨ Sparkle Overlay */
+.sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: sparkleAnim linear infinite;
+}
+
+@keyframes sparkleAnim {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  50% { opacity: 0.3; }
+  100% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 class="glow-name">Rhian 💖</h1>
+  <h2>Will you be my Valentine? 🖤🎀</h2>
+  <button id="yesBtn">Yes 💕</button>
+  <button id="noBtn">No 🙄</button>
+</div>
+
+<audio id="music" src="./song.mp3" preload="auto"></audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const music = document.getElementById("music");
+
+let scale = 1;
+
+// Move the no button
+function moveNo() {
+  scale += 0.2;
+  yesBtn.style.transform = `scale(${scale})`;
+
+  const padding = 80;
+  noBtn.style.left = Math.random() * (window.innerWidth - padding) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - padding) + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+// Click yes
+yesBtn.addEventListener("click", async () => {
+  try {
+    music.volume = 0.8;
+    await music.play();
+  } catch (err) {
+    console.log("Playback blocked:", err);
+  }
+
+  confettiBurst();
+
+  document.querySelector(".container").innerHTML = `
+    <div class="final" style="
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background:linear-gradient(135deg, #ffd1e8, #ffb6c1, #ff69b4, #e0aaff);
+      padding:20px;
+    ">
+      <h1 class="glow-name">YAYYY RHIAN!!! 💕🖤</h1>
+      <h2>You’re officially my Valentine 💘</h2>
+
+      <div class="photo-wrapper">
+        <img src="us1.jpg" class="photo">
+        <img src="us2.jpg" class="photo">
+        <img src="us3.jpg" class="photo">
+        <img src="us4.jpg" class="photo">
+        <img src="kuromi.gif" class="kuromi">
+      </div>
+
+      <div class="typewriter">
+        <span id="letter"></span><span class="cursor">|</span>
+      </div>
+    </div>
+  `;
+
+  startTypewriter();
+});
+
+// Hearts animation
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+// Confetti animation
+function confettiBurst() {
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = ["#ff69b4","#ffc0cb","#e0aaff"][Math.floor(Math.random()*3)];
+    c.style.animationDuration = Math.random() * 1 + 1.5 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 2000);
+  }
+}
+
+// Typewriter text
+function startTypewriter() {
+  const text = `Rhian,
+
+You make everything brighter just by being you.
+Every moment with you feels special.
+
+I choose you today,
+and every day after this.
+
+Always. 💕`;
+
+  const letter = document.getElementById("letter");
+  let i = 0;
+
+  function type() {
+    if (i < text.length) {
+      letter.innerHTML += text.charAt(i).replace("\n", "<br>");
+      i++;
+      setTimeout(type, 45);
+    }
+  }
+
+  type();
+}
+
+// ✨ Add random sparkles
+for(let i=0;i<60;i++){
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  s.style.left = Math.random()*100 + "vw";
+  s.style.top = Math.random()*100 + "vh";
+  s.style.animationDuration = (Math.random()*3 + 2) + "s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
